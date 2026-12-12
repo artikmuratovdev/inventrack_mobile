@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "111911362748",
+    "project_id": "gen-lang-client-0233222121",
+    "storage_bucket": "gen-lang-client-0233222121.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:111911362748:android:715fffe3a84835b09ab0b9",
+        "android_client_info": {
+          "package_name": "com.example.inventrack_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdlg0xoXIFp7C6IfM962ZiHLDpaYGO6qY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

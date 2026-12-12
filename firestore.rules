@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasAll(['id', 'email', 'role', 'active']);
+      allow delete: if false;
+    }
+
+    match /types/{typeId} {
+      allow read, write: if true;
+    }
+
+    match /rooms/{roomId} {
+      allow read, write: if true;
+    }
+
+    match /equipment/{equipmentId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasAll(['id', 'inventoryNumber', 'name', 'status']);
+      allow delete: if true;
+    }
+
+    match /history/{historyId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['id', 'equipmentId', 'action', 'createdAt']);
+      allow update, delete: if false;
+    }
+
+    match /repairs/{repairId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasAll(['id', 'equipmentId', 'status']);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
